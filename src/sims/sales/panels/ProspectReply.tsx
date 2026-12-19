@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Button, Card } from '@/contracts/ui';
+import { Button, Card } from '@/sims/sales/ui/kit';
 import { outcomeFor, type PanelProps } from '../panel';
 import { personas } from '../personas';
 import { Avatar } from '../ui/Avatar';

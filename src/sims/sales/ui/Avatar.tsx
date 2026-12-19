@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'motion/react';
-import { usePrefersReducedMotion } from '@/contracts/ui/motion';
+import { usePrefersReducedMotion } from '@/sims/sales/ui/kit';
 import type { PersonaId } from '../types';
 
 export type AvatarMood = 'still' | 'ringing' | 'listening' | 'thinking' | 'speaking';

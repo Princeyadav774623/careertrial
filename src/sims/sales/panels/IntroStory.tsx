@@ -1,7 +1,7 @@
 'use client';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { usePrefersReducedMotion } from '@/contracts/ui/motion';
+import { usePrefersReducedMotion } from '@/sims/sales/ui/kit';
 
 const SCENE_MS = 5000;
 

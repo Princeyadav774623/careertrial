@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { MotionConfig, motion } from "framer-motion";
+import { MotionConfig, motion } from "motion/react";
 import {
   TriangleAlert,
   Clock3,
@@ -18,8 +18,8 @@ import type {
   TaskResult,
   TelemetryEvent,
 } from "../../contracts";
-import { Badge, Button, Card, Toast, ProgressBar } from "../../contracts/ui";
-import { prefersReducedMotion, timing } from "../../contracts/ui/motion";
+import { Badge, Button, Card, Toast, ProgressBar } from "./ui";
+import { prefersReducedMotion, timing } from "./ui";
 import { ChatPanel, Message } from "./panels/ChatPanel";
 import { DeployList, LogViewer, MetricsChart } from "./panels/Tools";
 import { CodeEditor, Pipeline, PullRequest, TestRunner } from "./panels/Work";

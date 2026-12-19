@@ -1,5 +1,5 @@
 'use client';
-import { Badge, Button, Card, Celebrate, ProgressBar } from '@/contracts/ui';
+import { Badge, Button, Card, Celebrate, ProgressBar } from '@/sims/sales/ui/kit';
 import type { PanelProps } from '../panel';
 import { reached, TARGET_LABEL } from '../types';
 

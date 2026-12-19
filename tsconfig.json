@@ -19,6 +19,9 @@
       }
     ],
     "paths": {
+      "@/contracts": ["./src/contracts"],
+      "@/contracts/*": ["./src/contracts/*"],
+      "@/sims/*": ["./src/sims/*"],
       "@/*": ["./*"]
     }
   },

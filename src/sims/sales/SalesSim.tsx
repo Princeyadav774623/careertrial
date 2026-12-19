@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { SimModuleProps, TaskResult, TelemetryEvent } from '@/contracts';
-import { ProgressBar, Toast } from '@/contracts/ui';
+import { ProgressBar, Toast } from '@/sims/sales/ui/kit';
 import { salesEvents, type SalesEvent } from './events';
 import { createLlmClient } from './llm';
 import type { PanelProps, PanelResult, Threads } from './panel';

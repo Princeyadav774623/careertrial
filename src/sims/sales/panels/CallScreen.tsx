@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from 'react';
 import type { Locale } from '@/contracts';
-import { Badge, Button, Card } from '@/contracts/ui';
+import { Badge, Button, Card } from '@/sims/sales/ui/kit';
 import { CALL_LIMIT_SEC, CallController, type CallSnapshot } from '../call/controller';
 import { clock, phaseLabel, problemText, whisper } from '../call/copy';
 import type { PanelProps } from '../panel';

@@ -1,7 +1,7 @@
 'use client';
 import { AnimatePresence, motion } from 'motion/react';
-import { Card } from '@/contracts/ui';
-import { duration } from '@/contracts/ui/motion';
+import { Card } from '@/sims/sales/ui/kit';
+import { duration } from '@/sims/sales/ui/kit';
 import { personaIds, personas } from '../personas';
 import type { PersonaId } from '../types';
 import { Avatar } from '../ui/Avatar';

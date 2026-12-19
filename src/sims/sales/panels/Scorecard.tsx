@@ -1,5 +1,5 @@
 'use client';
-import { Badge, Button, Card, Celebrate } from '@/contracts/ui';
+import { Badge, Button, Card, Celebrate } from '@/sims/sales/ui/kit';
 import type { Scorecard as Card_ } from '../scoring';
 import type { Line, Persona } from '../types';
 import { Rubric } from '../ui/Rubric';

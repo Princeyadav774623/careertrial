@@ -1,7 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import type { MentorApi } from '@/contracts';
-import { Button, Card } from '@/contracts/ui';
+import { Button, Card } from '@/sims/sales/ui/kit';
 
 /** Hints open one at a time. The question box goes to the platform's mentor. */
 export function Mentor({ hints, scenarioId, eventId, mentor, onHint }: {

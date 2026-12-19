@@ -1,8 +1,8 @@
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useState } from "react";
-import { Button, Celebrate } from "../../../contracts/ui";
-import { timing } from "../../../contracts/ui/motion";
+import { Button, Celebrate } from "../ui";
+import { timing } from "../ui";
 import { cases } from "../data/code";
 import type { Run } from "../runner/worker";
 const Editor = dynamic(

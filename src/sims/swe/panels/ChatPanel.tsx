@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Send } from "lucide-react";
 import { useState } from "react";
-import { timing } from "../../../contracts/ui/motion";
+import { timing } from "../ui";
 export type Message = [number, string];
 export const prompts = [
   "What is the base time?",

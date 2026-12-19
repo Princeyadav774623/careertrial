@@ -1,7 +1,7 @@
 'use client';
 import { motion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
-import { Badge, Button, Card } from '@/contracts/ui';
+import { Badge, Button, Card } from '@/sims/sales/ui/kit';
 import { outcomeFor, type Message, type PanelProps, type PanelResult } from '../panel';
 import { personas } from '../personas';
 import { scoreMessage, type MessageBand, type MessageScore } from '../scoring';

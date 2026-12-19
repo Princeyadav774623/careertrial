@@ -7,12 +7,12 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useState } from "react";
 import deploys from "../data/deploys.json";
 import logs from "../data/logs.json";
 import data from "../data/metrics.json";
-import { timing, prefersReducedMotion } from "../../../contracts/ui/motion";
+import { timing, prefersReducedMotion } from "../ui";
 function timestamp(t: number) {
   return [Math.floor(t / 60) % 24, t % 60]
     .map((n) => String(n).padStart(2, "0"))

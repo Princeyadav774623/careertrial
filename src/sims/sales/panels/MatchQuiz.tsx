@@ -1,8 +1,8 @@
 'use client';
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import { Button } from '@/contracts/ui';
-import { spring } from '@/contracts/ui/motion';
+import { Button } from '@/sims/sales/ui/kit';
+import { spring } from '@/sims/sales/ui/kit';
 import { outcomeFor, type PanelProps } from '../panel';
 import { product, quizItems, type FeatureId } from '../product';
 import { useDrop } from '../ui/useDrop';

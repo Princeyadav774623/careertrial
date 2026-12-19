@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'motion/react';
-import { duration, ease, usePrefersReducedMotion } from '@/contracts/ui/motion';
+import { duration, ease, usePrefersReducedMotion } from '@/sims/sales/ui/kit';
 import type { RubricRow } from '../scoring';
 
 export function Rubric({ rows }: { rows: RubricRow[] }) {

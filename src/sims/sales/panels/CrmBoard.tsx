@@ -1,8 +1,8 @@
 'use client';
 import { motion } from 'motion/react';
 import { useState } from 'react';
-import { Button, Card, ProgressBar } from '@/contracts/ui';
-import { duration } from '@/contracts/ui/motion';
+import { Button, Card, ProgressBar } from '@/sims/sales/ui/kit';
+import { duration } from '@/sims/sales/ui/kit';
 import { outcomeFor, type PanelProps } from '../panel';
 import { personaIds, personas } from '../personas';
 import { reached, STAGES, TARGET_LABEL, type PersonaId, type Stage } from '../types';
