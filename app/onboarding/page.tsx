@@ -41,15 +41,16 @@ export default function Onboarding() {
   const [locale, setLocale] = useState<Locale>('en');
   const [careers, setCareers] = useState<CareerId[]>([]);
   const [mode, setMode] = useState<Duration | null>(null);
-  // Prefill when a returning student edits their answers (after hydration, so server and client HTML match).
+  // Start at step 1 with the saved answers, or blank ones for a new student (after hydration, so server and client
+  // HTML match). Next keeps this page's state while it is hidden, so this must also run on every later visit.
   useEffect(() => {
     const s = store.getStudent();
-    if (!s) return;
     /* eslint-disable react-hooks/set-state-in-effect */
-    setCls(s.cls);
-    setLocale(s.locale);
-    setCareers(s.careers);
-    setMode(s.mode);
+    setStep(0);
+    setCls(s?.cls ?? null);
+    setLocale(s?.locale ?? 'en');
+    setCareers(s?.careers ?? []);
+    setMode(s?.mode ?? null);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
   const [error, setError] = useState<string | null>(null);
