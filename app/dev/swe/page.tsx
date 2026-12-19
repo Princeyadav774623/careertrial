@@ -1,10 +1,5 @@
-'use client';
-// Member 2: replace the mock with `import sweModule from '@/src/sims/swe';`
-import { DevHost } from '@/src/contracts/devHost';
-import { createMockModule } from '@/src/sims/_mock';
-
-const sweModule = createMockModule('swe');
-
-export default function DevSwePage() {
+import DevHost from "../../../src/contracts/devHost";
+import sweModule from "../../../src/sims/swe";
+export default function Page() {
   return <DevHost module={sweModule} />;
 }

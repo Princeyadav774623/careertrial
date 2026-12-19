@@ -1,0 +1,12 @@
+[
+  ["13:45", "INFO", "Search ready"],
+  ["13:59", "WARN", "Slow menu image"],
+  ["14:07", "INFO", "Payment accepted in 380ms"],
+  ["14:08", "INFO", "Payment config reloaded"],
+  ["14:09", "ERROR", "Payment timeout after 0ms"],
+  ["14:11", "ERROR", "Checkout aborted • payment timeout"],
+  ["14:12", "INFO", "Menu refreshed"],
+  ["14:14", "ERROR", "Payment timeout after 0ms"],
+  ["14:15", "WARN", "Retry queue growing"],
+  ["14:16", "ERROR", "Checkout failed"]
+]
