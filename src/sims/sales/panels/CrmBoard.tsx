@@ -1,0 +1,118 @@
+'use client';
+import { motion } from 'motion/react';
+import { useState } from 'react';
+import { Button, Card, ProgressBar } from '@/contracts/ui';
+import { duration } from '@/contracts/ui/motion';
+import { outcomeFor, type PanelProps } from '../panel';
+import { personaIds, personas } from '../personas';
+import { reached, STAGES, TARGET_LABEL, type PersonaId, type Stage } from '../types';
+import { Avatar } from '../ui/Avatar';
+import { useDrop } from '../ui/useDrop';
+
+const stageLabel = (id: Stage) => STAGES.find((s) => s.id === id)!.label;
+
+export function CrmBoard({ event, board, setBoard, actual, moveActual, target, onAction, onDone }: PanelProps<'crm_update'>) {
+  const truth = event.payload.truth ?? actual;
+  const { zone, zoneAt } = useDrop<Stage>();
+  const [checked, setChecked] = useState(false);
+  const move = (id: PersonaId, stage: Stage | null) => {
+    if (checked || !stage || board[id] === stage) return;
+    onAction({ personaId: id, from: board[id], to: stage });
+    setBoard({ ...board, [id]: stage });
+  };
+  const right = personaIds.filter((id) => board[id] === truth[id]);
+  const score = Math.round((right.length / personaIds.length) * 100);
+
+  return (
+    <section>
+      <h2 className="text-2xl font-semibold tracking-tight">Update your board</h2>
+      <p className="mt-1 text-muted">Put each customer where they really are now. Drag a card, or use its “Move to” menu.</p>
+      {event.payload.story && (
+        <ul className="mt-4 space-y-2">
+          {event.payload.story.map((s) => (
+            <li key={s} className="rounded-xl bg-canvas px-4 py-3 text-[15px] ring-1 ring-line">
+              {s}
+            </li>
+          ))}
+        </ul>
+      )}
+      {target && (
+        <div className="mt-5 max-w-sm">
+          <p className="mb-1.5 text-sm">
+            {TARGET_LABEL[target.of]} on your board: {reached(board, target.of)} of {target.count}
+          </p>
+          <ProgressBar value={reached(board, target.of)} max={target.count} label={TARGET_LABEL[target.of]} />
+        </div>
+      )}
+      <div className="mt-5 grid auto-cols-[minmax(150px,1fr)] grid-flow-col gap-3 overflow-x-auto pb-3">
+        {STAGES.map((stage) => (
+          <div key={stage.id} ref={zone(stage.id)} className="min-h-56 rounded-2xl bg-line/45 p-2.5">
+            <h3 className="px-1 pb-2 text-sm font-medium text-muted">{stage.label}</h3>
+            {personaIds
+              .filter((id) => board[id] === stage.id)
+              .map((id) => (
+                <motion.div
+                  key={id}
+                  layoutId={`crm-${id}`}
+                  drag={!checked}
+                  dragSnapToOrigin
+                  whileDrag={{ scale: 1.04, zIndex: 30 }}
+                  onDragEnd={(e) => move(id, zoneAt(e))}
+                  transition={{ duration: duration.base }}
+                  className="relative mb-2 cursor-grab touch-none"
+                >
+                  <Card className="p-3">
+                    <div className="flex items-center gap-2">
+                      <Avatar id={id} size={32} />
+                      <span className="font-medium">{personas[id].firstName}</span>
+                    </div>
+                    <select
+                      aria-label={`Move ${personas[id].firstName} to`}
+                      value=""
+                      disabled={checked}
+                      onChange={(e) => move(id, e.target.value as Stage)}
+                      onPointerDownCapture={(e) => e.stopPropagation()}
+                      className="mt-2 min-h-9 w-full rounded-lg bg-tile px-2 text-sm"
+                    >
+                      <option value="" disabled>
+                        Move to…
+                      </option>
+                      {STAGES.filter((s) => s.id !== board[id]).map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.label}
+                        </option>
+                      ))}
+                    </select>
+                  </Card>
+                </motion.div>
+              ))}
+          </div>
+        ))}
+      </div>
+      <div role="status" className="mt-4">
+        {checked && (
+          <ul className="space-y-2 text-[15px]">
+            {personaIds.map((id) => (
+              <li key={id} className={board[id] === truth[id] ? 'text-good' : 'text-warn'}>
+                {board[id] === truth[id]
+                  ? `${personas[id].firstName}: right, ${stageLabel(truth[id])}.`
+                  : `${personas[id].firstName}: should be in ${stageLabel(truth[id])}.`}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <Button
+        className="mt-4"
+        onClick={() => {
+          if (!checked) return setChecked(true);
+          setBoard(truth);
+          personaIds.forEach((id) => moveActual(id, truth[id]));
+          onDone({ score, outcome: outcomeFor(score), note: `Placed ${right.length} of ${personaIds.length} customers in the right column.` });
+        }}
+      >
+        {checked ? 'Continue' : 'Check my board'}
+      </Button>
+    </section>
+  );
+}
