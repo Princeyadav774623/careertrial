@@ -163,7 +163,7 @@ function CareerReport({ db, mod }: { db: DB; mod: CareerModule }) {
       .map((r) => {
         const l = sessionLabel(r);
         const sc = avg(r.tasks.map((x) => x.score));
-        return { id: r.sessionId, label: l.short, score: sc, feeling: r.feeling!.rating, detail: `${l.title}${l.sessLabel ? ` (${l.sessLabel})` : ''}: ${Math.round(sc)} / ${r.feeling!.rating}` };
+        return { id: `${r.scenarioId}::${r.sessionId}`, label: l.short, score: sc, feeling: r.feeling!.rating, detail: `${l.title}${l.sessLabel ? ` (${l.sessLabel})` : ''}: ${Math.round(sc)} / ${r.feeling!.rating}` };
       }),
   ];
   if (d.avgFeeling > 0) points.push({ id: 'overall', label: '', score: d.avgScore, feeling: d.avgFeeling, overall: true, detail: `${t('report.legendOverall')}: ${Math.round(d.avgScore)} / ${d.avgFeeling.toFixed(1)}` });
@@ -215,7 +215,7 @@ function CareerReport({ db, mod }: { db: DB; mod: CareerModule }) {
           {d.runs.map((r) => {
             const l = sessionLabel(r);
             return (
-              <li key={r.sessionId}>
+              <li key={`${r.scenarioId}::${r.sessionId}`}>
                 <Card className="flex flex-col gap-1">
                   <p className="font-semibold">
                     {t('map.level', { n: r.level })}: {l.title}

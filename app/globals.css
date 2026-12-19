@@ -24,6 +24,20 @@
   --color-xp: var(--xp);
   --color-xp-soft: var(--xp-soft);
   --font-sans: var(--font-noto), var(--font-noto-deva), system-ui, sans-serif;
+
+  /* Names the sales module was built with, mapped onto the shared tokens (one design system).
+     "brand" and "accent" follow the career accent set by the player shell (--career-accent). */
+  --color-canvas: var(--surface-raised);
+  --color-tile: var(--surface-sunken);
+  --color-brand: var(--career-accent, var(--primary));
+  --color-accent: var(--career-accent, var(--primary));
+  --color-accent-soft: var(--career-accent-soft, var(--primary-soft));
+  --color-good: var(--success);
+  --color-good-soft: var(--success-soft);
+  --color-warn: var(--warning);
+  --color-warn-soft: var(--warning-soft);
+  --color-bad: var(--danger);
+  --color-bad-soft: var(--danger-soft);
 }
 
 html {
@@ -35,6 +49,26 @@ body {
   font-family: var(--font-sans);
   line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
+}
+
+@layer base {
+  /* Unstyled form controls inside modules get the shared look and a 44 px tap target. */
+  input:not([type='checkbox'], [type='radio'], [type='range']),
+  select,
+  textarea {
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-raised);
+    padding: 8px 10px;
+    min-width: 0;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 /* Visible focus rings: never removed. */

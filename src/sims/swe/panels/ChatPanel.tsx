@@ -24,8 +24,8 @@ export function ChatPanel({
   return (
     <div className="flex flex-col h-full">
       <h2 className="border-b p-4 font-bold text-base">
-        <span className="text-slate-400 mr-2">#</span> engineering{" "}
-        <span className="text-emerald-600 float-right text-xs mt-1">
+        <span className="text-muted mr-2">#</span> engineering{" "}
+        <span className="text-success float-right text-xs mt-1">
           ● Online
         </span>
       </h2>
@@ -45,7 +45,7 @@ export function ChatPanel({
             transition={{ duration: timing.short }}
             className="flex gap-2"
           >
-            <span className="rounded-full bg-orange-100 text-xl h-9 w-9 shrink-0 grid place-items-center">
+            <span className="rounded-full bg-warning-soft text-xl h-9 w-9 shrink-0 grid place-items-center">
               <svg
                 viewBox="0 0 40 40"
                 aria-hidden="true"
@@ -94,7 +94,7 @@ export function ChatPanel({
             </span>
             <div className="break-words min-w-0">
               <b>{["Arjun", "Mira", "Isha", "You"][id]}</b>{" "}
-              <small className="text-slate-500">
+              <small className="text-muted">
                 {
                   [
                     "Senior engineer",
@@ -104,7 +104,7 @@ export function ChatPanel({
                   ][id]
                 }
               </small>
-              <p className="text-slate-600 whitespace-pre-line mt-1">{s}</p>
+              <p className="text-muted whitespace-pre-line mt-1">{s}</p>
             </div>
           </motion.div>
         ))}
@@ -116,7 +116,7 @@ export function ChatPanel({
             <button
               key={p}
               disabled={busy}
-              className="text-left px-2 text-indigo-700 hover:underline"
+              className="text-left px-2 text-swe hover:underline"
               onClick={() => send(p)}
             >
               {p}
@@ -142,7 +142,7 @@ export function ChatPanel({
           <button
             aria-label="Send"
             disabled={busy}
-            className="text-indigo-600 w-11"
+            className="text-swe w-11"
           >
             <Send size={18} />
           </button>

@@ -284,7 +284,10 @@ function Player() {
               <span className="sr-only sm:hidden">{t('player.mentor')}</span>
             </Button>
           </header>
-          <main className="w-full flex-1">
+          <main
+            className="w-full flex-1"
+            style={{ ['--career-accent' as string]: accent, ['--career-accent-soft' as string]: careerSoft(scenario.careerId) } as React.CSSProperties}
+          >
             <ModuleBoundary
               fallback={
                 <p role="alert" className="p-6 text-danger">
@@ -318,7 +321,7 @@ function Player() {
           <FeelingCheck
             accent={accent}
             onDone={(f) => {
-              store.saveFeeling(session.id, f);
+              store.saveFeeling(scenario.id, session.id, f);
               setPhase('why');
             }}
           />
@@ -372,7 +375,7 @@ function Player() {
 function Done({ scenarioId, sessionId, accent, mapHref }: { scenarioId: string; sessionId: string; accent: string; mapHref: string }) {
   const t = useT();
   const db = store.snapshot();
-  const run = [...db.runs].reverse().find((r) => r.sessionId === sessionId && r.finishedAt);
+  const run = [...db.runs].reverse().find((r) => r.scenarioId === scenarioId && r.sessionId === sessionId && r.finishedAt);
   const xp = run ? runXp(db, run) : 0;
   const found = findScenario(scenarioId)!;
   const infos = levelInfos(db, found.module);

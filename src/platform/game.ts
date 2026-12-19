@@ -1,6 +1,6 @@
 // Game rules: scenario selection, level locking, XP and effort badges.
 import type { CareerId, CareerModule, Scenario, TaskResult } from '@/src/contracts';
-import type { DB, Run, Student } from './store';
+import { runKey, type DB, type Run, type Student } from './store';
 
 export const MAX_LEVEL = 4;
 export const HINT_COST = 5;
@@ -28,7 +28,7 @@ export function levelsOf(mod: CareerModule): number[] {
 export function hintsFor(db: DB, run: Run, eventId: string): number {
   const end = run.finishedAt ?? Infinity;
   return db.telemetry.filter(
-    (t) => t.kind === 'hint_used' && t.sessionId === run.sessionId && t.eventId === eventId && t.ts >= run.startedAt && t.ts <= end,
+    (t) => t.kind === 'hint_used' && t.scenarioId === run.scenarioId && t.sessionId === run.sessionId && t.eventId === eventId && t.ts >= run.startedAt && t.ts <= end,
   ).length;
 }
 
@@ -41,13 +41,13 @@ export function runXp(db: DB, run: Run): number {
   return Math.max(0, Math.round(raw));
 }
 
-/** Latest finished run per session id. */
+/** Latest finished run per (scenario, session), keyed by runKey. */
 export function finishedRuns(db: DB, careerId?: CareerId): Map<string, Run> {
   const m = new Map<string, Run>();
   for (const r of db.runs) {
     if (!r.finishedAt) continue;
     if (careerId && r.careerId !== careerId) continue;
-    m.set(r.sessionId, r);
+    m.set(runKey(r.scenarioId, r.sessionId), r);
   }
   return m;
 }
@@ -74,7 +74,7 @@ export function levelInfos(db: DB, mod: CareerModule): LevelInfo[] {
   let prevDone = true;
   for (const level of levelsOf(mod)) {
     const scenario = scenarioFor(mod, level, db.student)!;
-    const runs = scenario.sessions.map((s) => done.get(s.id));
+    const runs = scenario.sessions.map((s) => done.get(runKey(scenario.id, s.id)));
     const sessionsDone = runs.filter(Boolean).length;
     const total = scenario.sessions.length;
     const isDone = sessionsDone === total;
@@ -142,7 +142,7 @@ export function newBadges(db: DB, modules: CareerModule[]): string[] {
   add('two-careers', new Set(finished.map((r) => r.careerId)).size >= 2);
   add('level-4', finished.some((r) => r.level >= 4));
   const fullWeek = modules.some((m) =>
-    m.scenarios.some((s) => s.duration === 'week' && s.sessions.every((sess) => finished.some((r) => r.sessionId === sess.id))),
+    m.scenarios.some((s) => s.duration === 'week' && s.sessions.every((sess) => finished.some((r) => r.scenarioId === s.id && r.sessionId === sess.id))),
   );
   add('full-week', fullWeek);
   return earned;

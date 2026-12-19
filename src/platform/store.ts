@@ -19,6 +19,9 @@ export interface Feeling {
   word?: string;
 }
 
+/** Session ids are only unique inside a scenario (the contract allows 's0' in every scenario), so runs are keyed by both. */
+export const runKey = (scenarioId: string, sessionId: string) => `${scenarioId}::${sessionId}`;
+
 export interface Run {
   scenarioId: string;
   sessionId: string;
@@ -109,7 +112,7 @@ export const store = {
     save((db) => {
       const runs = [...db.runs];
       for (let i = runs.length - 1; i >= 0; i--) {
-        if (runs[i].sessionId === result.sessionId && !runs[i].finishedAt) {
+        if (runs[i].scenarioId === result.scenarioId && runs[i].sessionId === result.sessionId && !runs[i].finishedAt) {
           runs[i] = { ...runs[i], finishedAt: Date.now(), tasks: result.tasks };
           break;
         }
@@ -117,11 +120,11 @@ export const store = {
       return { ...db, runs };
     });
   },
-  saveFeeling(sessionId: string, feeling: Feeling) {
+  saveFeeling(scenarioId: string, sessionId: string, feeling: Feeling) {
     save((db) => {
       const runs = [...db.runs];
       for (let i = runs.length - 1; i >= 0; i--) {
-        if (runs[i].sessionId === sessionId && runs[i].finishedAt) {
+        if (runs[i].scenarioId === scenarioId && runs[i].sessionId === sessionId && runs[i].finishedAt) {
           runs[i] = { ...runs[i], feeling };
           break;
         }

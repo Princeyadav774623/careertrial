@@ -13,7 +13,7 @@ const Editor = dynamic(
   },
   {
     ssr: false,
-    loading: () => <div className="animate-pulse h-60 bg-slate-200" />,
+    loading: () => <div className="animate-pulse h-60 bg-sunken" />,
   },
 );
 export function CodeEditor({
@@ -58,7 +58,7 @@ export function TestRunner({ result }: { result?: Run }) {
           transition={{ delay: i * 0.08 }}
         >
           <b
-            className={result?.passed[i] ? "text-emerald-700" : "text-rose-700"}
+            className={result?.passed[i] ? "text-success" : "text-danger"}
           >
             {!result ? "Pending" : result.passed[i] ? "✓ Passed" : "✕ Failed"}
           </b>
@@ -92,7 +92,7 @@ export function Pipeline({ stage, error }: { stage: number; error?: string }) {
                       ? "var(--success)"
                       : stage === 1 && i === 1
                         ? "var(--danger)"
-                        : "#ddd",
+                        : "var(--border)",
                 }}
                 transition={{ duration: timing.medium }}
               />
@@ -102,7 +102,7 @@ export function Pipeline({ stage, error }: { stage: number; error?: string }) {
         )}
       </div>
       {stage === 1 && (
-        <p className="text-rose-700">
+        <p className="text-danger">
           Test failed · {error || "Empty cart returned 25 instead of 0."}
         </p>
       )}
@@ -121,14 +121,14 @@ export function PullRequest({
     <>
       {code.split("\n").map((line, i) => (
         <div key={i}>
-          <code className="block bg-green-50 py-1 whitespace-pre-wrap break-all">
+          <code className="block bg-success-soft py-1 whitespace-pre-wrap break-all">
             {i + 1} + {line}
           </code>
           {[0, code.includes("return calculate(items)") ? 2 : 3].includes(
             i,
           ) && (
             <div className="p-3 border rounded-lg space-y-2">
-              <b>👩🏽‍💻 Isha · Reviewer</b>
+              <b>Isha · Reviewer</b>
               <p>
                 {i
                   ? "An empty cart would show 25 minutes. Can you handle zero?"

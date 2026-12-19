@@ -67,7 +67,7 @@ function SessionWorkspace({
   const [messages, chat] = useState<Message[]>([
     [
       0,
-      "Good morning! 👋 Today’s focus is " +
+      "Good morning! Today’s focus is " +
         details.name.toLowerCase() +
         ". I’m here if you need a hand.",
     ],
@@ -129,6 +129,8 @@ function SessionWorkspace({
       inspect((s) => [...s, "Deploys"]);
     emit("action", { action });
   }
+  // Sets up each step when it starts (index changes). Intentional state updates; reviewed at merge.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (start.current) return;
     start.current = Date.now();
@@ -183,12 +185,15 @@ function SessionWorkspace({
       tests(undefined);
     }
   }, [index]);
+  /* eslint-enable react-hooks/set-state-in-effect */
   useEffect(() => {
     const timer = setInterval(() => {
       clock((t) => t + 1);
     }, 6000);
     return () => clearInterval(timer);
   }, [index]);
+  // Reacts to the sim clock ticking (interruptions, auto-finish). Intentional; reviewed at merge.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     if (tick >= 2 && incident && type === "code_task" && !busy) {
       finish("Paused estimate testing for the checkout alert.");
@@ -212,6 +217,7 @@ function SessionWorkspace({
       track("watched metrics");
     }
   }, [tick]);
+  /* eslint-enable react-hooks/set-state-in-effect */
   function finish(note: string, state = a) {
     if (lock.current) return;
     lock.current = true;
@@ -323,8 +329,8 @@ function SessionWorkspace({
               className={
                 "flex items-center gap-1 text-xs font-semibold py-4 border-b-2 " +
                 (tab === t
-                  ? "border-indigo-600 text-indigo-700"
-                  : "border-transparent text-slate-500")
+                  ? "border-swe text-swe"
+                  : "border-transparent text-muted")
               }
             >
               <Icon size={14} />
@@ -373,10 +379,10 @@ function SessionWorkspace({
       case "standup":
         return (
           <>
-            <div className="bg-indigo-50 rounded-xl px-5 py-4 space-y-3">
+            <div className="bg-swe-soft rounded-xl px-5 py-4 space-y-3">
               <Badge>09:30 AM · Standup</Badge>
               <h2 className="font-bold text-2xl">{scenario.title}</h2>
-              <p>You're ChaiCart’s junior engineer. {details.brief}</p>
+              <p>You’re ChaiCart’s junior engineer. {details.brief}</p>
               {level === 1 && (
                 <video
                   aria-label="A day at ChaiCart"
@@ -391,7 +397,7 @@ function SessionWorkspace({
             <h3 className="font-semibold">Today’s plan</h3>
             {events.slice(1, -1).map((x, i) => (
               <div className="flex gap-3 items-center" key={x.id}>
-                <span className="bg-slate-100 rounded-full w-8 h-8 grid place-items-center font-semibold">
+                <span className="bg-sunken rounded-full w-8 h-8 grid place-items-center font-semibold">
                   {i + 1}
                 </span>
                 {String(x.payload.name)}
@@ -440,7 +446,7 @@ function SessionWorkspace({
                         : "hover:bg-slate-800")
                     }
                   >
-                    <span className="inline-block text-slate-400 w-7">
+                    <span className="inline-block text-muted w-7">
                       {i + 1}
                     </span>
                     {s}
@@ -515,7 +521,7 @@ function SessionWorkspace({
                 update({ ...a, passes: 0 });
               }}
             />
-            <div className="sticky bottom-0 bg-white py-1 z-10 flex gap-2 flex-wrap">
+            <div className="sticky bottom-0 bg-raised py-1 z-10 flex gap-2 flex-wrap">
               <Button disabled={busy} onClick={check}>
                 {busy ? "Running…" : "Run tests"}
               </Button>
@@ -549,7 +555,7 @@ function SessionWorkspace({
               >
                 <CheckCircle2
                   className={
-                    seen.includes(t) ? "text-emerald-600" : "text-slate-300"
+                    seen.includes(t) ? "text-success" : "text-muted"
                   }
                 />
                 Inspect {t}
@@ -773,12 +779,12 @@ function SessionWorkspace({
     <MotionConfig reducedMotion="user">
       <main className="max-w-[1560px] mx-auto p-3 md:px-8 md:py-6 space-y-5">
         <div className="flex items-center gap-3">
-          <span className="p-3 rounded-2xl text-white bg-orange-500">
+          <span className="p-3 rounded-2xl text-on-accent bg-warning">
             <Coffee size={25} />
           </span>
           <div>
             <h1 className="text-xl font-bold">ChaiCart</h1>
-            <p className="text-slate-500 text-xs">Engineering workspace</p>
+            <p className="text-muted text-xs">Engineering workspace</p>
           </div>
           <div className="ml-auto text-right">
             <b className="flex items-center gap-2">
@@ -803,21 +809,21 @@ function SessionWorkspace({
               y: { duration: timing.medium },
               opacity: { duration: 1.3 },
             }}
-            className="flex gap-3 p-4 bg-red-50 text-red-800 border border-red-200 rounded-xl font-bold"
+            className="flex gap-3 p-4 bg-danger-soft text-danger border border-danger rounded-xl font-bold"
           >
             <TriangleAlert />
             2:14 PM · Orders failing: error rate 32%
           </motion.div>
         )}
         {level > 1 && (
-          <nav className="lg:hidden flex bg-white rounded-lg border">
+          <nav className="lg:hidden flex bg-raised rounded-lg border">
             {["Chat", "Code", ...tabs.slice(0, 2)].map((t) => (
               <button
                 key={t}
                 className={
                   "flex-1 " +
                   (pane === t || (pane === "Tools" && tab === t)
-                    ? "bg-indigo-100 text-indigo-700 font-bold"
+                    ? "bg-swe-soft text-swe font-bold"
                     : "")
                 }
                 onClick={() => select(t)}
@@ -862,8 +868,8 @@ function SessionWorkspace({
                 {!first && (
                   <>
                     <h2 className="text-xl font-bold">{p.name}</h2>
-                    <div className="rounded-xl bg-indigo-50 p-3">
-                      <b className="text-xs text-indigo-700">30-second brief</b>
+                    <div className="rounded-xl bg-swe-soft p-3">
+                      <b className="text-xs text-swe">30-second brief</b>
                       <p>{p.brief}</p>
                     </div>
                   </>

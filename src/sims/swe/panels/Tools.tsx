@@ -42,11 +42,11 @@ export function MetricsChart({
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <b>Order error rate</b>
-        <span className="text-xs text-slate-500">Last 60 min</span>
+        <span className="text-xs text-muted">Last 60 min</span>
       </div>
       <strong
         className={
-          "text-4xl " + (healthy ? "text-emerald-700" : "text-rose-600")
+          "text-4xl " + (healthy ? "text-success" : "text-danger")
         }
       >
         {rows.at(-1)?.rate}%
@@ -74,13 +74,13 @@ export function MetricsChart({
               tickLine={false}
             />
             <Tooltip />
-            <ReferenceLine y={5} stroke="#e58b14" strokeDasharray="5 4" />
+            <ReferenceLine y={5} stroke="var(--warning)" strokeDasharray="5 4" />
             {markers.length > 0 &&
               markers.map((d) => (
                 <ReferenceLine
                   key={d.id}
                   x={d.time}
-                  stroke="#9298bc"
+                  stroke="var(--text-muted)"
                   strokeDasharray="3 3"
                 />
               ))}
@@ -89,7 +89,7 @@ export function MetricsChart({
               unit="%"
               type="monotone"
               dataKey="rate"
-              stroke={healthy ? "#059669" : "#ef4444"}
+              stroke={healthy ? "var(--success)" : "var(--danger)"}
               strokeWidth={3}
               dot={false}
               animationDuration={600}
@@ -99,9 +99,15 @@ export function MetricsChart({
           </LineChart>
         </ResponsiveContainer>
       </div>
-      <div className="text-xs text-slate-600 flex gap-4">
-        <span>{healthy ? "🟢" : "🔴"} Errors</span>
-        <span>🟠 5% limit</span>
+      <div className="text-xs text-muted flex gap-4">
+        <span className="inline-flex items-center gap-1">
+            <span aria-hidden className="inline-block size-2.5 rounded-full" style={{ background: healthy ? "var(--success)" : "var(--danger)" }} />
+            Errors
+          </span>
+        <span className="inline-flex items-center gap-1">
+            <span aria-hidden className="inline-block w-4 border-t-2 border-dashed border-warning" />
+            5% limit
+          </span>
         {markers.length > 0 && <span>┆ Deploy</span>}
       </div>
     </div>
@@ -213,7 +219,7 @@ export function DeployList({
                 {d.file} ⌄
               </button>
               <motion.pre
-                className="overflow-auto bg-slate-50 text-xs"
+                className="overflow-auto bg-sunken text-xs"
                 animate={{ height: open === d.id ? "auto" : 0 }}
                 initial={false}
                 transition={{ duration: timing.short }}
