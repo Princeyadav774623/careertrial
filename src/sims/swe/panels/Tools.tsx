@@ -160,7 +160,7 @@ export function LogViewer({
           ))}
         </select>
       </div>
-      <div className="bg-slate-950 text-slate-100 rounded-lg p-3 font-mono text-[13px]">
+      <div className="bg-slate-950 text-slate-100 rounded-[var(--radius)] p-3 font-mono text-sm">
         {!entries.length
           ? "No recent logs."
           : entries.map(

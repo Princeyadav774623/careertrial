@@ -9,8 +9,8 @@ export function Rubric({ rows }: { rows: RubricRow[] }) {
     <ul className="space-y-4">
       {rows.map((row, i) => (
         <li key={row.id}>
-          <div className="flex items-baseline justify-between gap-3 text-[15px]">
-            <span className="font-medium">{row.label}</span>
+          <div className="flex items-baseline justify-between gap-3 text-base">
+            <span className="font-semibold">{row.label}</span>
             <span className="tabular-nums text-muted">
               {row.points} / {row.max}
             </span>

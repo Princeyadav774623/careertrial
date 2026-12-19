@@ -13,17 +13,17 @@ export function PersonaCard({ id, found = [] }: { id: PersonaId; found?: string[
       <div className="flex items-center gap-3">
         <Avatar id={id} size={64} />
         <div>
-          <h3 className="text-lg font-semibold">{p.name}</h3>
+          <h3 className="text-lg font-bold">{p.name}</h3>
           <p className="text-sm text-muted">{`${p.shop[0].toUpperCase()}${p.shop.slice(1)}, ${p.city}`}</p>
         </div>
       </div>
-      <h4 className="mt-4 text-sm font-medium">What we know</h4>
+      <h4 className="mt-4 text-sm font-semibold">What we know</h4>
       <ul className="mt-1 space-y-1 text-sm text-muted">
         {p.known.map((k) => (
           <li key={k}>{k}</li>
         ))}
       </ul>
-      <h4 className="mt-4 text-sm font-medium">What you found out</h4>
+      <h4 className="mt-4 text-sm font-semibold">What you found out</h4>
       {found.length === 0 && <p className="mt-1 text-sm text-muted">Nothing yet. You learn this by asking.</p>}
       <ul className="mt-1 space-y-1 text-sm" aria-live="polite">
         <AnimatePresence>
@@ -35,7 +35,7 @@ export function PersonaCard({ id, found = [] }: { id: PersonaId; found?: string[
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: duration.base }}
-                className="rounded-lg bg-accent-soft px-3 py-2 text-accent"
+                className="rounded-[var(--radius)] bg-accent-soft px-3 py-2 text-accent"
               >
                 {f.label}
               </motion.li>

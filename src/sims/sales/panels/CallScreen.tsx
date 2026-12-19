@@ -90,12 +90,12 @@ export function VoiceCall({ event, locale, llm, moveActual, onAction, onHint, on
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold tracking-tight">Get ready to call {persona.firstName}</h2>
+      <h2 className="text-2xl font-bold">Get ready to call {persona.firstName}</h2>
       <p className="mt-1 text-muted">{goal}.</p>
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         <PersonaCard id={personaId} />
         <Card>
-          <h3 className="font-medium">Your call plan</h3>
+          <h3 className="font-semibold">Your call plan</h3>
           <ol className="mt-3 space-y-2">
             {plan.map((step, i) => (
               <li key={step} className="flex gap-3">
@@ -105,12 +105,12 @@ export function VoiceCall({ event, locale, llm, moveActual, onAction, onHint, on
             ))}
           </ol>
           <fieldset className="mt-6">
-            <legend className="text-sm font-medium">Language for this call</legend>
+            <legend className="text-sm font-semibold">Language for this call</legend>
             <div className="mt-2 inline-flex rounded-full bg-tile p-1">
               {(['en', 'hi'] as const).map((l) => (
                 <label key={l} className="cursor-pointer">
                   <input type="radio" name="call-language" value={l} checked={language === l} onChange={() => setLanguage(l)} className="peer sr-only" />
-                  <span className="block min-h-9 rounded-full px-4 py-1.5 text-sm peer-checked:bg-canvas peer-checked:font-medium peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-brand">
+                  <span className="block min-h-9 rounded-full px-4 py-1.5 text-sm peer-checked:bg-canvas peer-checked:font-semibold peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-brand">
                     {l === 'en' ? 'English' : 'हिन्दी'}
                   </span>
                 </label>
@@ -189,7 +189,7 @@ function LiveCall({ call, persona, locale, goal, plan, onHint, onEnded }: {
 
   const notes = (
     <>
-      <p className="font-medium">Goal</p>
+      <p className="font-semibold">Goal</p>
       <p className="text-muted">{goal}</p>
       <p className="mt-2">
         Problems found: <strong>{s.state.factsFound.length}</strong> of {persona.facts.length}
@@ -197,12 +197,12 @@ function LiveCall({ call, persona, locale, goal, plan, onHint, onEnded }: {
       {persona.facts
         .filter((f) => s.state.factsFound.includes(f.id))
         .map((f) => (
-          <p key={f.id} className="mt-1 rounded-lg bg-accent-soft px-2.5 py-1.5 text-accent">
+          <p key={f.id} className="mt-1 rounded-[var(--radius)] bg-accent-soft px-2.5 py-1.5 text-accent">
             {f.label}
           </p>
         ))}
       <details className="mt-3" open>
-        <summary className="cursor-pointer font-medium">Call plan</summary>
+        <summary className="cursor-pointer font-semibold">Call plan</summary>
         <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-muted">
           {plan.map((p) => (
             <li key={p}>{p}</li>
@@ -237,25 +237,25 @@ function LiveCall({ call, persona, locale, goal, plan, onHint, onEnded }: {
             <div className="md:hidden">
               <Avatar id={persona.id} mood={moods[s.phase]} size={72} />
             </div>
-            <p role="status" className="flex items-center gap-2 text-lg font-medium">
+            <p role="status" className="flex items-center gap-2 text-lg font-semibold">
               <PhaseIcon phase={s.phase} />
               {label}
             </p>
           </div>
           <Card className="hidden w-full p-4 text-sm md:block">{notes}</Card>
-          <details className="w-full rounded-2xl border border-line p-3 text-sm md:hidden">
-            <summary className="cursor-pointer font-medium">
+          <details className="w-full rounded-[var(--radius)] border border-line p-3 text-sm md:hidden">
+            <summary className="cursor-pointer font-semibold">
               Goal and plan · {s.state.factsFound.length} of {persona.facts.length} problems found
             </summary>
             <div className="mt-2 max-h-48 overflow-y-auto">{notes}</div>
           </details>
         </aside>
 
-        <div ref={log} role="log" aria-label="Live transcript" tabIndex={0} className="min-h-0 space-y-3 overflow-y-auto rounded-2xl bg-tile p-4">
+        <div ref={log} role="log" aria-label="Live transcript" tabIndex={0} className="min-h-0 space-y-3 overflow-y-auto rounded-[var(--radius)] bg-tile p-4">
           {s.lines.map((l) => (
             <div key={l.id} className={l.speaker === 'rep' ? 'text-right' : ''}>
               <span className="text-xs text-muted">{l.speaker === 'rep' ? 'You' : persona.firstName}</span>
-              <p className={`w-fit max-w-[85%] rounded-2xl px-4 py-2.5 text-left ${l.speaker === 'rep' ? 'ml-auto rounded-br-md bg-brand text-white' : 'rounded-bl-md bg-canvas'}`}>
+              <p className={`w-fit max-w-[85%] rounded-2xl px-4 py-2.5 text-left ${l.speaker === 'rep' ? 'ml-auto rounded-br-sm bg-brand text-on-accent' : 'rounded-bl-sm bg-canvas'}`}>
                 {l.text}
               </p>
             </div>
@@ -290,7 +290,7 @@ function LiveCall({ call, persona, locale, goal, plan, onHint, onEnded }: {
                 disabled={!canTalk}
                 aria-pressed={s.recording}
                 aria-label={hold}
-                className={`relative grid size-[72px] touch-none select-none place-items-center rounded-full text-white transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:bg-line disabled:text-muted ${s.recording ? 'scale-110 bg-bad' : 'bg-accent'}`}
+                className={`relative grid size-[72px] touch-none select-none place-items-center rounded-full text-on-accent transition focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand disabled:bg-line disabled:text-muted ${s.recording ? 'scale-110 bg-bad' : 'bg-accent'}`}
                 onPointerDown={(e) => {
                   if (e.button !== 0) return;
                   pressedAt.current = s.recording ? 0 : Date.now();
@@ -329,7 +329,7 @@ function LiveCall({ call, persona, locale, goal, plan, onHint, onEnded }: {
                 maxLength={600}
                 aria-label="Type instead of speaking"
                 placeholder="Or type what you want to say"
-                className="min-h-11 min-w-0 flex-1 rounded-full border border-line px-4 text-[15px] focus-visible:outline-2 focus-visible:outline-brand"
+                className="min-h-11 min-w-0 flex-1 rounded-[var(--radius)] border border-line px-4 text-base focus-visible:outline-2 focus-visible:outline-brand"
               />
               <Button type="submit" variant="secondary" disabled={!draft.trim() || !canTalk || s.recording}>
                 Say it

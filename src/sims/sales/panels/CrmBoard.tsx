@@ -25,12 +25,12 @@ export function CrmBoard({ event, board, setBoard, actual, moveActual, target, o
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold tracking-tight">Update your board</h2>
+      <h2 className="text-2xl font-bold">Update your board</h2>
       <p className="mt-1 text-muted">Put each customer where they really are now. Drag a card, or use its “Move to” menu.</p>
       {event.payload.story && (
         <ul className="mt-4 space-y-2">
           {event.payload.story.map((s) => (
-            <li key={s} className="rounded-xl bg-canvas px-4 py-3 text-[15px] ring-1 ring-line">
+            <li key={s} className="rounded-[var(--radius)] bg-canvas px-4 py-3 text-base ring-1 ring-line">
               {s}
             </li>
           ))}
@@ -46,8 +46,8 @@ export function CrmBoard({ event, board, setBoard, actual, moveActual, target, o
       )}
       <div className="mt-5 grid auto-cols-[minmax(150px,1fr)] grid-flow-col gap-3 overflow-x-auto pb-3">
         {STAGES.map((stage) => (
-          <div key={stage.id} ref={zone(stage.id)} className="min-h-56 rounded-2xl bg-line/45 p-2.5">
-            <h3 className="px-1 pb-2 text-sm font-medium text-muted">{stage.label}</h3>
+          <div key={stage.id} ref={zone(stage.id)} className="min-h-56 rounded-[var(--radius)] bg-line/45 p-2.5">
+            <h3 className="px-1 pb-2 text-sm font-semibold text-muted">{stage.label}</h3>
             {personaIds
               .filter((id) => board[id] === stage.id)
               .map((id) => (
@@ -64,7 +64,7 @@ export function CrmBoard({ event, board, setBoard, actual, moveActual, target, o
                   <Card className="p-3">
                     <div className="flex items-center gap-2">
                       <Avatar id={id} size={32} />
-                      <span className="font-medium">{personas[id].firstName}</span>
+                      <span className="font-semibold">{personas[id].firstName}</span>
                     </div>
                     <select
                       aria-label={`Move ${personas[id].firstName} to`}
@@ -72,7 +72,7 @@ export function CrmBoard({ event, board, setBoard, actual, moveActual, target, o
                       disabled={checked}
                       onChange={(e) => move(id, e.target.value as Stage)}
                       onPointerDownCapture={(e) => e.stopPropagation()}
-                      className="mt-2 min-h-9 w-full rounded-lg bg-tile px-2 text-sm"
+                      className="mt-2 min-h-9 w-full rounded-[var(--radius)] bg-tile px-2 text-sm"
                     >
                       <option value="" disabled>
                         Move to…
@@ -91,7 +91,7 @@ export function CrmBoard({ event, board, setBoard, actual, moveActual, target, o
       </div>
       <div role="status" className="mt-4">
         {checked && (
-          <ul className="space-y-2 text-[15px]">
+          <ul className="space-y-2 text-base">
             {personaIds.map((id) => (
               <li key={id} className={board[id] === truth[id] ? 'text-good' : 'text-warn'}>
                 {board[id] === truth[id]

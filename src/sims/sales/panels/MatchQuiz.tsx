@@ -31,7 +31,7 @@ export function MatchQuiz({ onAction, onDone }: PanelProps<'match_quiz'>) {
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold tracking-tight">Which feature helps?</h2>
+      <h2 className="text-2xl font-bold">Which feature helps?</h2>
       <p className="mt-1 text-muted">Drag each problem onto a feature. Or tap a problem, then tap a feature.</p>
       <div className="mt-5 grid gap-6 md:grid-cols-2">
         <ul className="space-y-3" aria-label="Problems">
@@ -45,15 +45,15 @@ export function MatchQuiz({ onAction, onDone }: PanelProps<'match_quiz'>) {
                 onDragEnd={(e) => place(item.id, zoneAt(e))}
                 onClick={() => setPicked(picked === item.id ? null : item.id)}
                 aria-pressed={picked === item.id}
-                className={`relative w-full cursor-grab touch-none rounded-2xl border bg-canvas p-4 text-left active:cursor-grabbing ${picked === item.id ? 'border-brand ring-2 ring-brand/30' : 'border-line'}`}
+                className={`relative w-full cursor-grab touch-none rounded-[var(--radius)] border bg-canvas p-4 text-left active:cursor-grabbing ${picked === item.id ? 'border-brand ring-2 ring-brand/30' : 'border-line'}`}
               >
-                <span className="block text-sm font-medium text-accent">{item.shop}</span>
-                <span className="block text-[15px]">{item.problem}</span>
+                <span className="block text-sm font-semibold text-accent">{item.shop}</span>
+                <span className="block text-base">{item.problem}</span>
               </motion.button>
             </motion.li>
           ))}
           {left.length === 0 && (
-            <li className="rounded-2xl bg-good-soft p-5 text-good">
+            <li className="rounded-[var(--radius)] bg-good-soft p-5 text-good">
               All matched. {firstTry} of {quizItems.length} on the first try.
             </li>
           )}
@@ -66,9 +66,9 @@ export function MatchQuiz({ onAction, onDone }: PanelProps<'match_quiz'>) {
               type="button"
               aria-disabled={!picked}
               onClick={() => picked && place(picked, f.id)}
-              className={`w-full rounded-2xl border-2 border-dashed p-4 text-left ${picked ? 'border-brand bg-brand/5' : 'border-line bg-canvas'}`}
+              className={`w-full rounded-[var(--radius)] border-2 border-dashed p-4 text-left ${picked ? 'border-brand bg-brand/5' : 'border-line bg-canvas'}`}
             >
-              <span className="block font-medium">{f.name}</span>
+              <span className="block font-semibold">{f.name}</span>
               <span className="block text-sm text-muted">{f.text}</span>
               {quizItems
                 .filter((i) => matched.includes(i.id) && i.feature === f.id)
@@ -87,7 +87,7 @@ export function MatchQuiz({ onAction, onDone }: PanelProps<'match_quiz'>) {
           ))}
         </div>
       </div>
-      <p role="status" className={`mt-5 min-h-6 text-[15px] ${feedback?.good ? 'text-good' : 'text-warn'}`}>
+      <p role="status" className={`mt-5 min-h-6 text-base ${feedback?.good ? 'text-good' : 'text-warn'}`}>
         {feedback?.text}
       </p>
       <Button

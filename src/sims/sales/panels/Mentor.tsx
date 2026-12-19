@@ -32,7 +32,7 @@ export function Mentor({ hints, scenarioId, eventId, mentor, onHint }: {
   return (
     <Card className="mt-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-medium">Your mentor</h2>
+        <h2 className="font-semibold">Your mentor</h2>
         {shown < hints.length && (
           <Button
             variant="secondary"
@@ -47,11 +47,11 @@ export function Mentor({ hints, scenarioId, eventId, mentor, onHint }: {
       </div>
       <ul className="mt-2 space-y-2" aria-live="polite">
         {hints.slice(0, shown).map((h) => (
-          <li key={h} className="rounded-xl bg-accent-soft px-4 py-2.5 text-[15px] text-accent">
+          <li key={h} className="rounded-[var(--radius)] bg-accent-soft px-4 py-2.5 text-base text-accent">
             {h}
           </li>
         ))}
-        {answer && <li className="rounded-xl bg-tile px-4 py-2.5 text-[15px]">{answer}</li>}
+        {answer && <li className="rounded-[var(--radius)] bg-tile px-4 py-2.5 text-base">{answer}</li>}
       </ul>
       <form onSubmit={ask} className="mt-3 flex gap-2">
         <input
@@ -60,7 +60,7 @@ export function Mentor({ hints, scenarioId, eventId, mentor, onHint }: {
           maxLength={300}
           aria-label="Ask your mentor"
           placeholder="Ask a question"
-          className="min-h-11 min-w-0 flex-1 rounded-full border border-line px-4 text-[15px] focus-visible:outline-2 focus-visible:outline-brand"
+          className="min-h-11 min-w-0 flex-1 rounded-[var(--radius)] border border-line px-4 text-base focus-visible:outline-2 focus-visible:outline-brand"
         />
         <Button type="submit" variant="ghost" disabled={busy || !question.trim()}>
           {busy ? 'Asking…' : 'Ask'}

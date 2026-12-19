@@ -19,7 +19,7 @@ export function Scorecard({ card, lines, persona, onDone, onRetry }: {
     <section>
       <div className="relative">
         <Celebrate show={card.outcome === 'success'} />
-        <h2 className="text-2xl font-semibold tracking-tight">{headline[card.outcome]}</h2>
+        <h2 className="text-2xl font-bold">{headline[card.outcome]}</h2>
         <p className="mt-1 text-muted">{card.note}</p>
       </div>
       <div className="mt-5 grid gap-5 md:grid-cols-2">
@@ -31,8 +31,8 @@ export function Scorecard({ card, lines, persona, onDone, onRetry }: {
           <Rubric rows={card.rows} />
         </Card>
         <Card>
-          <h3 className="font-medium">Your call</h3>
-          <ol className="mt-3 max-h-[460px] space-y-3 overflow-y-auto pr-1 text-[15px]" tabIndex={0} aria-label="Call transcript">
+          <h3 className="font-semibold">Your call</h3>
+          <ol className="mt-3 max-h-[460px] space-y-3 overflow-y-auto pr-1 text-base" tabIndex={0} aria-label="Call transcript">
             {lines.map((l) => (
               <li key={l.id}>
                 <span className="text-sm text-muted">{l.speaker === 'rep' ? 'You' : persona.firstName}</span>

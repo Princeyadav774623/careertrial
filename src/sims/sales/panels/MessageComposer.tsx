@@ -62,7 +62,7 @@ function Conversation({ id, earlier, llm, onScored }: {
         <div className="flex items-center gap-3 border-b border-line p-4">
           <Avatar id={id} size={44} />
           <div>
-            <p className="font-medium">{persona.name}</p>
+            <p className="font-semibold">{persona.name}</p>
             <p className="text-sm text-muted first-letter:uppercase">{`${persona.shop}, ${persona.city}`}</p>
           </div>
         </div>
@@ -70,7 +70,7 @@ function Conversation({ id, earlier, llm, onScored }: {
           {bubbles.map((m, i) => (
             <p
               key={i}
-              className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-[15px] ${m.from === 'rep' ? 'ml-auto rounded-br-md bg-brand text-white' : 'rounded-bl-md bg-tile'}`}
+              className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-base ${m.from === 'rep' ? 'ml-auto rounded-br-sm bg-brand text-on-accent' : 'rounded-bl-sm bg-tile'}`}
             >
               {m.text}
             </p>
@@ -102,7 +102,7 @@ function Conversation({ id, earlier, llm, onScored }: {
               rows={4}
               onChange={(e) => setText(e.target.value)}
               placeholder={`Write to ${persona.firstName}…`}
-              className="w-full resize-none rounded-xl border border-line p-3 text-[15px] focus-visible:outline-2 focus-visible:outline-brand"
+              className="w-full resize-none rounded-[var(--radius)] border border-line p-3 text-base focus-visible:outline-2 focus-visible:outline-brand"
             />
             <div className="mt-2 flex items-center justify-between">
               <span className="text-sm tabular-nums text-muted">
@@ -126,13 +126,13 @@ function Conversation({ id, earlier, llm, onScored }: {
           </>
         ) : (
           <>
-            <h3 className="font-medium">What we know</h3>
+            <h3 className="font-semibold">What we know</h3>
             <ul className="mt-2 space-y-1.5 text-sm text-muted">
               {persona.known.map((k) => (
                 <li key={k}>{k}</li>
               ))}
             </ul>
-            <h3 className="mt-5 font-medium">A good message</h3>
+            <h3 className="mt-5 font-semibold">A good message</h3>
             <ul className="mt-2 space-y-1.5 text-sm text-muted">
               <li>Is clearly for this shop</li>
               <li>Says one way you can help</li>
@@ -166,7 +166,7 @@ export function Outreach({ event, llm, setThread, moveActual, onAction, onToast,
 
   return (
     <section>
-      <h2 className="text-2xl font-semibold tracking-tight">Write your first messages</h2>
+      <h2 className="text-2xl font-bold">Write your first messages</h2>
       <p className="mt-1 text-muted">They have never heard of you. You can start the next message while you wait for a reply.</p>
       <div className="my-5 flex flex-wrap gap-2" role="tablist" aria-label="Customers">
         {ids.map((id) => (
@@ -178,7 +178,7 @@ export function Outreach({ event, llm, setThread, moveActual, onAction, onToast,
             aria-selected={active === id}
             aria-controls={`panel-${id}`}
             onClick={() => open(id)}
-            className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-[15px] ${active === id ? 'bg-ink text-white' : 'bg-canvas text-ink ring-1 ring-line'}`}
+            className={`flex min-h-11 items-center gap-2 rounded-full px-4 text-base ${active === id ? 'bg-accent text-on-accent' : 'bg-canvas text-ink ring-1 ring-line'}`}
           >
             {personas[id].firstName}
             {scores[id] && <span className="tabular-nums opacity-80">{scores[id].score}</span>}
@@ -226,7 +226,7 @@ export function FollowUp({ event, llm, threads, actual, setThread, moveActual, o
   const answered = earlier.at(-1)?.from === 'customer';
   return (
     <section>
-      <h2 className="text-2xl font-semibold tracking-tight">One follow-up</h2>
+      <h2 className="text-2xl font-bold">One follow-up</h2>
       <p className="mb-5 mt-1 text-muted">
         {answered ? `${persona.firstName} answered. Reply to what was said.` : `${persona.firstName} hasn’t replied. Try once more, with something new.`}
       </p>

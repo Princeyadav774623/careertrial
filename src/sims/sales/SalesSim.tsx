@@ -20,7 +20,7 @@ const NEW_PIPELINE: Pipeline = { ramesh: 'prospect', farida: 'prospect', vikram:
 const simTime = (atMinute: number) => {
   const total = 9 * 60 + atMinute;
   const hour = Math.floor(total / 60);
-  return `${hour > 12 ? hour - 12 : hour}:${String(total % 60).padStart(2, '0')} ${hour >= 12 ? 'pm' : 'am'}`;
+  return `${hour > 12 ? hour - 12 : hour}:${String(total % 60).padStart(2, '0')} ${hour >= 12 ? 'PM' : 'AM'}`;
 };
 
 /** Plays one session: shows each event in order, reports every step, and finishes exactly once. */
@@ -118,8 +118,8 @@ export function SalesSim({ scenario, session, locale, mentor, onTelemetry, onCom
   };
 
   return (
-    <div className="w-full text-ink">
-      <header className="mb-6">
+    <div className="mx-auto w-full max-w-6xl px-4 py-4 text-ink lg:px-8">
+      <header className="mb-5">
         <div className="mb-2 flex items-baseline justify-between text-sm text-muted">
           <span>{`${session.label} · ${simTime(current.atMinute)}`}</span>
           <span>{`${index + 1} of ${events.length}`}</span>

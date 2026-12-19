@@ -123,7 +123,7 @@ export function ChatPanel({
             </button>
           ))}
         <form
-          className="flex border rounded-xl px-2"
+          className="flex border rounded-[var(--radius)] px-2"
           onSubmit={(e) => {
             e.preventDefault();
             if (q.trim()) {

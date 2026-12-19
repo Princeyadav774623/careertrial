@@ -127,7 +127,7 @@ export function PullRequest({
           {[0, code.includes("return calculate(items)") ? 2 : 3].includes(
             i,
           ) && (
-            <div className="p-3 border rounded-lg space-y-2">
+            <div className="p-3 border rounded-[var(--radius)] space-y-2">
               <b>Isha · Reviewer</b>
               <p>
                 {i

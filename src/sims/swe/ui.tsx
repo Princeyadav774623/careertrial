@@ -41,7 +41,7 @@ export function Toast({ children }: { children: ReactNode }) {
 }
 
 export function ProgressBar({ value, label = 'Progress through the day' }: { value: number; label?: string }) {
-  return <SharedProgressBar value={value} label={label} accent={ACCENT} className="h-1 rounded-none" />;
+  return <SharedProgressBar value={value} label={label} accent={ACCENT} />;
 }
 
 /** Text label plus the shared confetti burst. */

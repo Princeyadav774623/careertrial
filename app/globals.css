@@ -52,6 +52,20 @@ body {
 }
 
 @layer base {
+  /* A bare `border` uses the shared border colour everywhere (Tailwind 4 defaults to the text colour). */
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+  /* Horizontally scrolling tab rows scroll by swipe or keyboard; no scrollbar line under the pills. */
+  .overflow-x-auto {
+    scrollbar-width: none;
+  }
+  .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Unstyled form controls inside modules get the shared look and a 44 px tap target. */
   input:not([type='checkbox'], [type='radio'], [type='range']),
   select,

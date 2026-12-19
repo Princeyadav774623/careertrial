@@ -4,7 +4,6 @@ import { MotionConfig, motion } from "motion/react";
 import {
   TriangleAlert,
   Clock3,
-  Coffee,
   Lightbulb,
   ArrowRight,
   Activity,
@@ -327,7 +326,7 @@ function SessionWorkspace({
               key={t}
               onClick={() => select(t)}
               className={
-                "flex items-center gap-1 text-xs font-semibold py-4 border-b-2 " +
+                "flex min-h-11 items-center gap-1 text-sm font-semibold py-3 border-b-2 " +
                 (tab === t
                   ? "border-swe text-swe"
                   : "border-transparent text-muted")
@@ -379,14 +378,14 @@ function SessionWorkspace({
       case "standup":
         return (
           <>
-            <div className="bg-swe-soft rounded-xl px-5 py-4 space-y-3">
+            <div className="bg-swe-soft rounded-[var(--radius)] px-5 py-4 space-y-3">
               <Badge>09:30 AM · Standup</Badge>
               <h2 className="font-bold text-2xl">{scenario.title}</h2>
               <p>You’re ChaiCart’s junior engineer. {details.brief}</p>
               {level === 1 && (
                 <video
                   aria-label="A day at ChaiCart"
-                  className="h-64 mx-auto rounded-xl"
+                  className="h-64 mx-auto rounded-[var(--radius)]"
                   controls
                   muted
                   playsInline
@@ -414,7 +413,7 @@ function SessionWorkspace({
                 Support just called. A ₹10 coupon made a ₹100 order cost ₹110.
               </Toast>
             )}
-            <div className="bg-slate-950 text-white rounded-lg overflow-auto">
+            <div className="bg-slate-950 text-white rounded-[var(--radius)] overflow-auto">
               {order.split("\n").map((s, i) => (
                 <div key={i}>
                   <motion.button
@@ -550,7 +549,7 @@ function SessionWorkspace({
             {["Metrics", "Logs", "Deploys"].map((t) => (
               <button
                 key={t}
-                className="flex items-center gap-3 w-full border rounded-lg p-3"
+                className="flex items-center gap-3 w-full border rounded-[var(--radius)] p-3"
                 onClick={() => select(t)}
               >
                 <CheckCircle2
@@ -777,26 +776,21 @@ function SessionWorkspace({
   }
   return (
     <MotionConfig reducedMotion="user">
-      <main className="max-w-[1560px] mx-auto p-3 md:px-8 md:py-6 space-y-5">
-        <div className="flex items-center gap-3">
-          <span className="p-3 rounded-2xl text-on-accent bg-warning">
-            <Coffee size={25} />
-          </span>
-          <div>
-            <h1 className="text-xl font-bold">ChaiCart</h1>
-            <p className="text-muted text-xs">Engineering workspace</p>
-          </div>
-          <div className="ml-auto text-right">
-            <b className="flex items-center gap-2">
-              <Clock3 size={16} />
-              {Math.floor(current / 60) % 12 || 12}:{minutes}{" "}
+      <main className="mx-auto w-full max-w-6xl px-4 py-4 lg:px-8 space-y-5">
+        {/* Same status row as the other modules: day · time, step, progress. */}
+        <header>
+          <div className="mb-2 flex items-baseline justify-between text-sm text-muted">
+            <span className="inline-flex items-center gap-1">
+              <Clock3 size={14} aria-hidden />
+              {session.label} · {Math.floor(current / 60) % 12 || 12}:{minutes}{" "}
               {current >= 720 ? "PM" : "AM"}
-            </b>
-            <small>
-              {session.label} · Step {index + 1}/{events.length}
-            </small>
+            </span>
+            <span>
+              Step {index + 1} of {events.length}
+            </span>
           </div>
-        </div>
+          <ProgressBar value={((index + 1) * 100) / events.length} />
+        </header>
         {emergency && (
           <motion.div
             role="alert"
@@ -809,29 +803,35 @@ function SessionWorkspace({
               y: { duration: timing.medium },
               opacity: { duration: 1.3 },
             }}
-            className="flex gap-3 p-4 bg-danger-soft text-danger border border-danger rounded-xl font-bold"
+            className="flex gap-3 p-4 bg-danger-soft text-danger border border-danger rounded-[var(--radius)] font-bold"
           >
             <TriangleAlert />
             2:14 PM · Orders failing: error rate 32%
           </motion.div>
         )}
         {level > 1 && (
-          <nav className="lg:hidden flex bg-raised rounded-lg border">
-            {["Chat", "Code", ...tabs.slice(0, 2)].map((t) => (
-              <button
-                key={t}
-                className={
-                  "flex-1 " +
-                  (pane === t || (pane === "Tools" && tab === t)
-                    ? "bg-swe-soft text-swe font-bold"
-                    : "")
-                }
-                onClick={() => select(t)}
-              >
-                {t}
-                {dots.includes(t) && " •"}
-              </button>
-            ))}
+          <nav aria-label="Workspace" className="lg:hidden flex gap-2 overflow-x-auto">
+            {["Chat", "Code", ...tabs.slice(0, 2)].map((t) => {
+              const on = pane === t || (pane === "Tools" && tab === t);
+              return (
+                <button
+                  key={t}
+                  aria-current={on ? "page" : undefined}
+                  className={
+                    "relative min-h-11 shrink-0 rounded-full border-2 border-swe px-4 font-semibold " +
+                    (on ? "bg-swe text-on-accent" : "text-swe")
+                  }
+                  onClick={() => select(t)}
+                >
+                  {t}
+                  {dots.includes(t) && (
+                    <span className="ml-1.5 inline-block size-2 rounded-full bg-danger align-middle">
+                      <span className="sr-only"> (new)</span>
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </nav>
         )}
         <div
@@ -863,12 +863,11 @@ function SessionWorkspace({
                   {first ? "Standup" : wrap ? "Wrap-up" : "In progress"}
                 </Badge>
               </div>
-              <ProgressBar value={((index + 1) * 100) / events.length} />
               <div className="p-5 space-y-4">
                 {!first && (
                   <>
                     <h2 className="text-xl font-bold">{p.name}</h2>
-                    <div className="rounded-xl bg-swe-soft p-3">
+                    <div className="rounded-[var(--radius)] bg-swe-soft p-3">
                       <b className="text-xs text-swe">30-second brief</b>
                       <p>{p.brief}</p>
                     </div>

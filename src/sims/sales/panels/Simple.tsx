@@ -6,8 +6,8 @@ import { reached, TARGET_LABEL } from '../types';
 export function MorningTarget({ event, onDone }: PanelProps<'morning_target'>) {
   const { target, brief } = event.payload;
   return (
-    <Card className="p-8">
-      <h2 className="text-2xl font-semibold tracking-tight">{target ? 'Today’s target' : 'Your first day'}</h2>
+    <Card className="p-4 sm:p-6">
+      <h2 className="text-2xl font-bold">{target ? 'Today’s target' : 'Your first day'}</h2>
       <p className="mt-3 max-w-xl text-lg text-muted">{brief}</p>
       <Button className="mt-6" onClick={() => onDone(null)}>
         Start the day
@@ -18,12 +18,12 @@ export function MorningTarget({ event, onDone }: PanelProps<'morning_target'>) {
 
 export function WrapUp({ actual, target, results, onDone }: PanelProps<'wrap_up'>) {
   return (
-    <Card className="relative p-8">
+    <Card className="relative p-4 sm:p-6">
       <Celebrate show={results.some((r) => r.outcome === 'success')} />
-      <h2 className="text-2xl font-semibold tracking-tight">End of the day</h2>
+      <h2 className="text-2xl font-bold">End of the day</h2>
       {target && (
         <div className="mt-5 max-w-md">
-          <p className="mb-2 text-[15px]">
+          <p className="mb-2 text-base">
             {TARGET_LABEL[target.of]}: <strong>{reached(actual, target.of)}</strong> of {target.count}
           </p>
           <ProgressBar value={reached(actual, target.of)} max={target.count} label={TARGET_LABEL[target.of]} />
@@ -31,7 +31,7 @@ export function WrapUp({ actual, target, results, onDone }: PanelProps<'wrap_up'
       )}
       <ul className="mt-6 divide-y divide-line">
         {results.map((r) => (
-          <li key={r.eventId} className="flex items-center justify-between gap-4 py-3 text-[15px]">
+          <li key={r.eventId} className="flex items-center justify-between gap-4 py-3 text-base">
             <span>{r.note}</span>
             <Badge tone={r.outcome === 'success' ? 'good' : r.outcome === 'partial' ? 'warn' : 'bad'}>{r.score}</Badge>
           </li>
