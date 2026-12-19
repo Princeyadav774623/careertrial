@@ -39,7 +39,7 @@ function careerData(db: DB, mod: CareerModule) {
   const why = new Map<string, { skill: string; subject: string; where: string; note: string }>();
   for (const r of runs) {
     const s = findScenario(r.scenarioId)?.scenario;
-    s?.whyCollege.forEach((w) => skills.includes(w.skill) && why.set(w.skill + w.subject, w));
+    s?.whyCollege.forEach((w) => skills.includes(w.skill) && !why.has(w.subject + w.where) && why.set(w.subject + w.where, w)); // one entry per subject
   }
   const hints = tasks.reduce((n, x) => n + taskHints(db, x.run, x.task), 0);
   return { runs, tasks, skills, why: [...why.values()], avgScore: avg(scores), avgFeeling: avg(feelings), hints };
@@ -254,7 +254,7 @@ function CareerReport({ db, mod }: { db: DB; mod: CareerModule }) {
           <h2 className="text-lg font-bold">{t('report.why')}</h2>
           <ul className="flex flex-col gap-2">
             {d.why.map((w) => (
-              <li key={w.skill + w.subject}>
+              <li key={w.subject + w.where}>
                 <Card className="flex gap-3">
                   <Icon name="book" style={{ color: accent }} />
                   <div>

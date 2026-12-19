@@ -161,7 +161,8 @@ const scenarios: Scenario[] = [first, feature, incident, deploy, week].map(
           return {
             id: type,
             type,
-            atMinute: minute,
+            // Minutes from 9:00, the day start the platform and other modules use (standup is at 9:30).
+            atMinute: minute + 30,
             skills: tags.split(" ").filter(Boolean),
             mentorHints,
             payload: { name, brief },

@@ -306,7 +306,7 @@ function SessionWorkspace({
     wait(false);
     if (type === "ci_fix") step(passes === cases.length ? 3 : 1);
   }
-  const current = 570 + offset + tick,
+  const current = 540 + offset + tick, // 9:00 + minutes from session start
     minutes = String(current % 60).padStart(2, "0");
   const emergency = ["alert", "incident_decision"].includes(type);
   const tabs =
