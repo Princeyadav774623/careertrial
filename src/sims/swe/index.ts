@@ -186,7 +186,11 @@ const scenarios: Scenario[] = [first, feature, incident, deploy, week].map(
       intro: {
         role: "Junior engineer",
         company: "ChaiCart",
-        brief: String(sessions[0].events[1].payload.brief),
+        // The shell shows this card before every session, so a week needs a brief that fits all five days.
+        brief:
+          i === 4
+            ? "Five days, one feature: clarify it, build it, handle an incident, get it reviewed and release it."
+            : String(sessions[0].events[1].payload.brief),
       },
       sessions,
       whyCollege: links.flatMap(([tags, subject, where, note]) =>
