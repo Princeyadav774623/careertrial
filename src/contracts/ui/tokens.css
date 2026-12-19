@@ -1,0 +1,35 @@
+/* src/contracts/ui/tokens.css — FROZEN after kickoff.
+   Colours only through these tokens. Contrast checked against --surface / --surface-raised (≥ 4.5:1 for text). */
+:root {
+  /* surfaces */
+  --surface: #f6f5f1;
+  --surface-raised: #ffffff;
+  --surface-sunken: #ecebe5;
+  --border: #d9d7cf;
+
+  /* text */
+  --text: #1b1f24;
+  --text-muted: #565e69;
+  --text-on-accent: #ffffff;
+
+  /* brand + careers (one accent per career) */
+  --primary: #3a48b0;
+  --primary-soft: #e4e7fa;
+  --career-swe: #0f6e66;
+  --career-swe-soft: #dcf0ed;
+  --career-sales: #b83f0b;
+  --career-sales-soft: #fbe7dc;
+
+  /* semantic */
+  --success: #157a3a;
+  --success-soft: #dff3e6;
+  --warning: #a35207;
+  --warning-soft: #fcefd9;
+  --danger: #b21c1c;
+  --danger-soft: #fbe1e1;
+  --xp: #946000;
+  --xp-soft: #fbf0cf;
+
+  --focus: #3a48b0;
+  --radius: 14px;
+}

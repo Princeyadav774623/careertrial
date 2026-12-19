@@ -1,0 +1,9 @@
+{
+  "name": "CareerTrial",
+  "short_name": "CareerTrial",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#3a48b0",
+  "icons": [{ "src": "/favicon.ico", "sizes": "48x48", "type": "image/x-icon" }]
+}
